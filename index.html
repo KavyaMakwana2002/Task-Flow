@@ -7,7 +7,125 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="app"></div>
+    <div class="app-shell">
+        <!-- Header / Navbar -->
+        <header class="site-header">
+            <nav class="navbar" aria-label="Main navigation">
+                <a href="#" class="brand" aria-label="TaskFlow home">
+                    <span class="brand-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 12.5 10.2 16.5 18.5 8"></polyline>
+                        </svg>
+                    </span>
+                    <h1 class="brand-title">TaskFlow</h1>
+                </a>
+
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+                    </svg>
+                    <input type="search" id="search-input" class="search-input" placeholder="Search" aria-label="Search tasks">
+                </div>
+
+                <img src="images/avatar-user.svg" alt="User profile" class="user-avatar">
+            </nav>
+        </header>
+
+        <!-- Main Kanban Board -->
+        <main class="kanban-board" id="kanban-board" aria-label="TaskFlow Kanban Board">
+            <!-- To Do Column -->
+            <section class="kanban-column" id="todo-column" data-status="todo" aria-labelledby="todo-heading">
+                <h2 class="column-title" id="todo-heading">To Do</h2>
+                <div class="task-list" id="todo-list">
+                    <article class="task-card card-blue">
+                        <div class="task-card-top">
+                            <h3 class="task-title">Design new homepage</h3>
+                            <img src="images/avatar-female.svg" alt="Assignee" class="assignee-avatar">
+                        </div>
+                        <p class="task-date">June 15</p>
+                        <span class="priority-badge priority-high">High</span>
+                    </article>
+
+                    <article class="task-card card-green">
+                        <div class="task-card-top">
+                            <h3 class="task-title">Prepare presentation</h3>
+                            <img src="images/avatar-male-1.svg" alt="Assignee" class="assignee-avatar">
+                        </div>
+                        <p class="task-date">June 18</p>
+                        <span class="priority-badge priority-medium">Medium</span>
+                    </article>
+
+                    <article class="task-card card-yellow">
+                        <div class="task-card-top">
+                            <h3 class="task-title">Update user onboarding</h3>
+                            <img src="images/avatar-male-2.svg" alt="Assignee" class="assignee-avatar">
+                        </div>
+                        <p class="task-date">June 20</p>
+                        <span class="priority-badge priority-low">Low</span>
+                    </article>
+                </div>
+            </section>
+
+            <!-- In Progress Column -->
+            <section class="kanban-column" id="in-progress-column" data-status="in-progress" aria-labelledby="in-progress-heading">
+                <h2 class="column-title" id="in-progress-heading">In Progress</h2>
+                <div class="task-list" id="in-progress-list">
+                    <article class="task-card card-yellow">
+                        <div class="task-card-top">
+                            <h3 class="task-title">Develop login feature</h3>
+                            <img src="images/avatar-male-2.svg" alt="Assignee" class="assignee-avatar">
+                        </div>
+                        <p class="task-date">June 12</p>
+                        <span class="priority-badge priority-high">High</span>
+                    </article>
+
+                    <article class="task-card card-pink">
+                        <div class="task-card-top">
+                            <h3 class="task-title">Fix bug #482</h3>
+                            <img src="images/avatar-female.svg" alt="Assignee" class="assignee-avatar">
+                        </div>
+                        <p class="task-date">June 14</p>
+                        <span class="priority-badge priority-high">High</span>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Done Column -->
+            <section class="kanban-column" id="done-column" data-status="done" aria-labelledby="done-heading">
+                <h2 class="column-title" id="done-heading">Done</h2>
+                <div class="task-list" id="done-list">
+                    <article class="task-card card-green">
+                        <div class="task-card-top">
+                            <h3 class="task-title">Create dashboards</h3>
+                            <img src="images/avatar-male-1.svg" alt="Assignee" class="assignee-avatar">
+                        </div>
+                        <p class="task-date">June 10</p>
+                        <span class="priority-badge priority-medium">Medium</span>
+                    </article>
+
+                    <article class="task-card card-blue">
+                        <div class="task-card-top">
+                            <h3 class="task-title">Update user profile</h3>
+                            <img src="images/avatar-male-1.svg" alt="Assignee" class="assignee-avatar">
+                        </div>
+                        <p class="task-date">June 8</p>
+                        <span class="priority-badge priority-low">Low</span>
+                    </article>
+
+                    <article class="task-card card-yellow">
+                        <div class="task-card-top">
+                            <h3 class="task-title">Organize files</h3>
+                            <img src="images/avatar-female.svg" alt="Assignee" class="assignee-avatar">
+                        </div>
+                        <p class="task-date">June 7</p>
+                        <span class="priority-badge priority-low">Low</span>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
