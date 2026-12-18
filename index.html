@@ -28,7 +28,10 @@
                     <input type="search" id="search-input" class="search-input" placeholder="Search" aria-label="Search tasks">
                 </div>
 
-                <img src="images/avatar-user.svg" alt="User profile" class="user-avatar">
+                <div class="header-actions">
+                    <button type="button" id="add-task-btn" class="add-task-btn">+ Add Task</button>
+                    <img src="images/avatar-user.svg" alt="User profile" class="user-avatar">
+                </div>
             </nav>
         </header>
 
@@ -37,32 +40,53 @@
             <!-- To Do Column -->
             <section class="kanban-column" id="todo-column" data-status="todo" aria-labelledby="todo-heading">
                 <h2 class="column-title" id="todo-heading">To Do</h2>
-                <div class="task-list" id="todo-list">
-                    <article class="task-card card-blue">
+                <div class="task-list" id="todo-list" data-column="todo">
+                    <article class="task-card card-blue" draggable="true">
                         <div class="task-card-top">
                             <h3 class="task-title">Design new homepage</h3>
                             <img src="images/avatar-female.svg" alt="Assignee" class="assignee-avatar">
                         </div>
                         <p class="task-date">June 15</p>
-                        <span class="priority-badge priority-high">High</span>
+                        <div class="task-card-footer">
+                            <span class="priority-badge priority-high">High</span>
+                            <div class="task-actions">
+                                <button type="button" class="task-action-btn move-left-btn" title="Move left" aria-label="Move task left">&larr;</button>
+                                <button type="button" class="task-action-btn move-right-btn" title="Move to In Progress" aria-label="Move task right">&rarr;</button>
+                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="task-card card-green">
+                    <article class="task-card card-green" draggable="true">
                         <div class="task-card-top">
                             <h3 class="task-title">Prepare presentation</h3>
                             <img src="images/avatar-male-1.svg" alt="Assignee" class="assignee-avatar">
                         </div>
                         <p class="task-date">June 18</p>
-                        <span class="priority-badge priority-medium">Medium</span>
+                        <div class="task-card-footer">
+                            <span class="priority-badge priority-medium">Medium</span>
+                            <div class="task-actions">
+                                <button type="button" class="task-action-btn move-left-btn" title="Move left" aria-label="Move task left">&larr;</button>
+                                <button type="button" class="task-action-btn move-right-btn" title="Move to In Progress" aria-label="Move task right">&rarr;</button>
+                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="task-card card-yellow">
+                    <article class="task-card card-yellow" draggable="true">
                         <div class="task-card-top">
                             <h3 class="task-title">Update user onboarding</h3>
                             <img src="images/avatar-male-2.svg" alt="Assignee" class="assignee-avatar">
                         </div>
                         <p class="task-date">June 20</p>
-                        <span class="priority-badge priority-low">Low</span>
+                        <div class="task-card-footer">
+                            <span class="priority-badge priority-low">Low</span>
+                            <div class="task-actions">
+                                <button type="button" class="task-action-btn move-left-btn" title="Move left" aria-label="Move task left">&larr;</button>
+                                <button type="button" class="task-action-btn move-right-btn" title="Move to In Progress" aria-label="Move task right">&rarr;</button>
+                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
+                            </div>
+                        </div>
                     </article>
                 </div>
             </section>
@@ -70,23 +94,37 @@
             <!-- In Progress Column -->
             <section class="kanban-column" id="in-progress-column" data-status="in-progress" aria-labelledby="in-progress-heading">
                 <h2 class="column-title" id="in-progress-heading">In Progress</h2>
-                <div class="task-list" id="in-progress-list">
-                    <article class="task-card card-yellow">
+                <div class="task-list" id="in-progress-list" data-column="in-progress">
+                    <article class="task-card card-yellow" draggable="true">
                         <div class="task-card-top">
                             <h3 class="task-title">Develop login feature</h3>
                             <img src="images/avatar-male-2.svg" alt="Assignee" class="assignee-avatar">
                         </div>
                         <p class="task-date">June 12</p>
-                        <span class="priority-badge priority-high">High</span>
+                        <div class="task-card-footer">
+                            <span class="priority-badge priority-high">High</span>
+                            <div class="task-actions">
+                                <button type="button" class="task-action-btn move-left-btn" title="Move to To Do" aria-label="Move task left">&larr;</button>
+                                <button type="button" class="task-action-btn move-right-btn" title="Move to Done" aria-label="Move task right">&rarr;</button>
+                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="task-card card-pink">
+                    <article class="task-card card-pink" draggable="true">
                         <div class="task-card-top">
                             <h3 class="task-title">Fix bug #482</h3>
                             <img src="images/avatar-female.svg" alt="Assignee" class="assignee-avatar">
                         </div>
                         <p class="task-date">June 14</p>
-                        <span class="priority-badge priority-high">High</span>
+                        <div class="task-card-footer">
+                            <span class="priority-badge priority-high">High</span>
+                            <div class="task-actions">
+                                <button type="button" class="task-action-btn move-left-btn" title="Move to To Do" aria-label="Move task left">&larr;</button>
+                                <button type="button" class="task-action-btn move-right-btn" title="Move to Done" aria-label="Move task right">&rarr;</button>
+                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
+                            </div>
+                        </div>
                     </article>
                 </div>
             </section>
@@ -94,36 +132,110 @@
             <!-- Done Column -->
             <section class="kanban-column" id="done-column" data-status="done" aria-labelledby="done-heading">
                 <h2 class="column-title" id="done-heading">Done</h2>
-                <div class="task-list" id="done-list">
-                    <article class="task-card card-green">
+                <div class="task-list" id="done-list" data-column="done">
+                    <article class="task-card card-green" draggable="true">
                         <div class="task-card-top">
                             <h3 class="task-title">Create dashboards</h3>
                             <img src="images/avatar-male-1.svg" alt="Assignee" class="assignee-avatar">
                         </div>
                         <p class="task-date">June 10</p>
-                        <span class="priority-badge priority-medium">Medium</span>
+                        <div class="task-card-footer">
+                            <span class="priority-badge priority-medium">Medium</span>
+                            <div class="task-actions">
+                                <button type="button" class="task-action-btn move-left-btn" title="Move to In Progress" aria-label="Move task left">&larr;</button>
+                                <button type="button" class="task-action-btn move-right-btn" title="Move right" aria-label="Move task right">&rarr;</button>
+                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="task-card card-blue">
+                    <article class="task-card card-blue" draggable="true">
                         <div class="task-card-top">
                             <h3 class="task-title">Update user profile</h3>
                             <img src="images/avatar-male-1.svg" alt="Assignee" class="assignee-avatar">
                         </div>
                         <p class="task-date">June 8</p>
-                        <span class="priority-badge priority-low">Low</span>
+                        <div class="task-card-footer">
+                            <span class="priority-badge priority-low">Low</span>
+                            <div class="task-actions">
+                                <button type="button" class="task-action-btn move-left-btn" title="Move to In Progress" aria-label="Move task left">&larr;</button>
+                                <button type="button" class="task-action-btn move-right-btn" title="Move right" aria-label="Move task right">&rarr;</button>
+                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
+                            </div>
+                        </div>
                     </article>
 
-                    <article class="task-card card-yellow">
+                    <article class="task-card card-yellow" draggable="true">
                         <div class="task-card-top">
                             <h3 class="task-title">Organize files</h3>
                             <img src="images/avatar-female.svg" alt="Assignee" class="assignee-avatar">
                         </div>
                         <p class="task-date">June 7</p>
-                        <span class="priority-badge priority-low">Low</span>
+                        <div class="task-card-footer">
+                            <span class="priority-badge priority-low">Low</span>
+                            <div class="task-actions">
+                                <button type="button" class="task-action-btn move-left-btn" title="Move to In Progress" aria-label="Move task left">&larr;</button>
+                                <button type="button" class="task-action-btn move-right-btn" title="Move right" aria-label="Move task right">&rarr;</button>
+                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
+                            </div>
+                        </div>
                     </article>
                 </div>
             </section>
         </main>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal-backdrop" id="task-modal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Task</h2>
+                <button type="button" id="close-modal-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+            </div>
+            <form id="task-form" class="modal-form">
+                <label class="form-field">
+                    <span>Task Title</span>
+                    <input type="text" id="task-title-input" required placeholder="e.g. Review pull requests">
+                </label>
+                <div class="form-row">
+                    <label class="form-field">
+                        <span>Due Date</span>
+                        <input type="text" id="task-date-input" required placeholder="e.g. June 22">
+                    </label>
+                    <label class="form-field">
+                        <span>Priority</span>
+                        <select id="task-priority-input">
+                            <option value="high">High</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label class="form-field">
+                        <span>Column</span>
+                        <select id="task-column-input">
+                            <option value="todo-list">To Do</option>
+                            <option value="in-progress-list">In Progress</option>
+                            <option value="done-list">Done</option>
+                        </select>
+                    </label>
+                    <label class="form-field">
+                        <span>Card Color</span>
+                        <select id="task-color-input">
+                            <option value="card-blue">Blue</option>
+                            <option value="card-green">Green</option>
+                            <option value="card-yellow">Yellow</option>
+                            <option value="card-pink">Pink</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancel-modal-btn" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Task</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <script src="script.js"></script>
