@@ -29,6 +29,7 @@
                 </div>
 
                 <div class="header-actions">
+                    <button type="button" id="import-data-btn" class="header-secondary-btn">Starter / Import</button>
                     <button type="button" id="add-task-btn" class="add-task-btn">+ Add Task</button>
                     <img src="images/avatar-user.svg" alt="User profile" class="user-avatar">
                 </div>
@@ -40,147 +41,19 @@
             <!-- To Do Column -->
             <section class="kanban-column" id="todo-column" data-status="todo" aria-labelledby="todo-heading">
                 <h2 class="column-title" id="todo-heading">To Do</h2>
-                <div class="task-list" id="todo-list" data-column="todo">
-                    <article class="task-card card-blue" draggable="true">
-                        <div class="task-card-top">
-                            <h3 class="task-title">Design new homepage</h3>
-                            <img src="images/avatar-female.svg" alt="Assignee" class="assignee-avatar">
-                        </div>
-                        <p class="task-date">June 15</p>
-                        <div class="task-card-footer">
-                            <span class="priority-badge priority-high">High</span>
-                            <div class="task-actions">
-                                <button type="button" class="task-action-btn move-left-btn" title="Move left" aria-label="Move task left">&larr;</button>
-                                <button type="button" class="task-action-btn move-right-btn" title="Move to In Progress" aria-label="Move task right">&rarr;</button>
-                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="task-card card-green" draggable="true">
-                        <div class="task-card-top">
-                            <h3 class="task-title">Prepare presentation</h3>
-                            <img src="images/avatar-male-1.svg" alt="Assignee" class="assignee-avatar">
-                        </div>
-                        <p class="task-date">June 18</p>
-                        <div class="task-card-footer">
-                            <span class="priority-badge priority-medium">Medium</span>
-                            <div class="task-actions">
-                                <button type="button" class="task-action-btn move-left-btn" title="Move left" aria-label="Move task left">&larr;</button>
-                                <button type="button" class="task-action-btn move-right-btn" title="Move to In Progress" aria-label="Move task right">&rarr;</button>
-                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="task-card card-yellow" draggable="true">
-                        <div class="task-card-top">
-                            <h3 class="task-title">Update user onboarding</h3>
-                            <img src="images/avatar-male-2.svg" alt="Assignee" class="assignee-avatar">
-                        </div>
-                        <p class="task-date">June 20</p>
-                        <div class="task-card-footer">
-                            <span class="priority-badge priority-low">Low</span>
-                            <div class="task-actions">
-                                <button type="button" class="task-action-btn move-left-btn" title="Move left" aria-label="Move task left">&larr;</button>
-                                <button type="button" class="task-action-btn move-right-btn" title="Move to In Progress" aria-label="Move task right">&rarr;</button>
-                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
+                <div class="task-list" id="todo-list" data-column="todo"></div>
             </section>
 
             <!-- In Progress Column -->
             <section class="kanban-column" id="in-progress-column" data-status="in-progress" aria-labelledby="in-progress-heading">
                 <h2 class="column-title" id="in-progress-heading">In Progress</h2>
-                <div class="task-list" id="in-progress-list" data-column="in-progress">
-                    <article class="task-card card-yellow" draggable="true">
-                        <div class="task-card-top">
-                            <h3 class="task-title">Develop login feature</h3>
-                            <img src="images/avatar-male-2.svg" alt="Assignee" class="assignee-avatar">
-                        </div>
-                        <p class="task-date">June 12</p>
-                        <div class="task-card-footer">
-                            <span class="priority-badge priority-high">High</span>
-                            <div class="task-actions">
-                                <button type="button" class="task-action-btn move-left-btn" title="Move to To Do" aria-label="Move task left">&larr;</button>
-                                <button type="button" class="task-action-btn move-right-btn" title="Move to Done" aria-label="Move task right">&rarr;</button>
-                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="task-card card-pink" draggable="true">
-                        <div class="task-card-top">
-                            <h3 class="task-title">Fix bug #482</h3>
-                            <img src="images/avatar-female.svg" alt="Assignee" class="assignee-avatar">
-                        </div>
-                        <p class="task-date">June 14</p>
-                        <div class="task-card-footer">
-                            <span class="priority-badge priority-high">High</span>
-                            <div class="task-actions">
-                                <button type="button" class="task-action-btn move-left-btn" title="Move to To Do" aria-label="Move task left">&larr;</button>
-                                <button type="button" class="task-action-btn move-right-btn" title="Move to Done" aria-label="Move task right">&rarr;</button>
-                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
+                <div class="task-list" id="in-progress-list" data-column="in-progress"></div>
             </section>
 
             <!-- Done Column -->
             <section class="kanban-column" id="done-column" data-status="done" aria-labelledby="done-heading">
                 <h2 class="column-title" id="done-heading">Done</h2>
-                <div class="task-list" id="done-list" data-column="done">
-                    <article class="task-card card-green" draggable="true">
-                        <div class="task-card-top">
-                            <h3 class="task-title">Create dashboards</h3>
-                            <img src="images/avatar-male-1.svg" alt="Assignee" class="assignee-avatar">
-                        </div>
-                        <p class="task-date">June 10</p>
-                        <div class="task-card-footer">
-                            <span class="priority-badge priority-medium">Medium</span>
-                            <div class="task-actions">
-                                <button type="button" class="task-action-btn move-left-btn" title="Move to In Progress" aria-label="Move task left">&larr;</button>
-                                <button type="button" class="task-action-btn move-right-btn" title="Move right" aria-label="Move task right">&rarr;</button>
-                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="task-card card-blue" draggable="true">
-                        <div class="task-card-top">
-                            <h3 class="task-title">Update user profile</h3>
-                            <img src="images/avatar-male-1.svg" alt="Assignee" class="assignee-avatar">
-                        </div>
-                        <p class="task-date">June 8</p>
-                        <div class="task-card-footer">
-                            <span class="priority-badge priority-low">Low</span>
-                            <div class="task-actions">
-                                <button type="button" class="task-action-btn move-left-btn" title="Move to In Progress" aria-label="Move task left">&larr;</button>
-                                <button type="button" class="task-action-btn move-right-btn" title="Move right" aria-label="Move task right">&rarr;</button>
-                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="task-card card-yellow" draggable="true">
-                        <div class="task-card-top">
-                            <h3 class="task-title">Organize files</h3>
-                            <img src="images/avatar-female.svg" alt="Assignee" class="assignee-avatar">
-                        </div>
-                        <p class="task-date">June 7</p>
-                        <div class="task-card-footer">
-                            <span class="priority-badge priority-low">Low</span>
-                            <div class="task-actions">
-                                <button type="button" class="task-action-btn move-left-btn" title="Move to In Progress" aria-label="Move task left">&larr;</button>
-                                <button type="button" class="task-action-btn move-right-btn" title="Move right" aria-label="Move task right">&rarr;</button>
-                                <button type="button" class="task-action-btn delete-task-btn" title="Delete task" aria-label="Delete task">&times;</button>
-                            </div>
-                        </div>
-                    </article>
-                </div>
+                <div class="task-list" id="done-list" data-column="done"></div>
             </section>
         </main>
     </div>
@@ -215,9 +88,9 @@
                     <label class="form-field">
                         <span>Column</span>
                         <select id="task-column-input">
-                            <option value="todo-list">To Do</option>
-                            <option value="in-progress-list">In Progress</option>
-                            <option value="done-list">Done</option>
+                            <option value="todo">To Do</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="done">Done</option>
                         </select>
                     </label>
                     <label class="form-field">
@@ -237,6 +110,45 @@
             </form>
         </div>
     </div>
+
+    <!-- Starter Data & Import/Export Modal -->
+    <div class="modal-backdrop" id="import-modal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+            <div class="modal-header">
+                <h2 id="import-modal-title">Starter Data &amp; Backup</h2>
+                <button type="button" id="close-import-modal-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="import-modal-body">
+                <div class="import-section">
+                    <h3 class="import-section-title">Starter Tasks</h3>
+                    <p class="import-section-desc">Import sample sprint tasks from <code>starter-tasks.json</code> into your board.</p>
+                    <div class="import-btn-group">
+                        <button type="button" id="merge-starter-btn" class="btn-secondary">Add Missing Starter Tasks</button>
+                        <button type="button" id="reset-starter-btn" class="btn-primary">Reset to Starter Board</button>
+                    </div>
+                </div>
+
+                <div class="import-section">
+                    <h3 class="import-section-title">Import or Export JSON</h3>
+                    <p class="import-section-desc">Load tasks from a <code>.json</code> file or download a backup of your saved board.</p>
+                    <div class="import-btn-group">
+                        <label class="btn-secondary file-upload-label" for="import-file-input">
+                            Import JSON File
+                            <input type="file" id="import-file-input" accept=".json,application/json" hidden>
+                        </label>
+                        <button type="button" id="export-tasks-btn" class="btn-secondary">Export Tasks (.json)</button>
+                    </div>
+                </div>
+
+                <div class="import-section import-danger-zone">
+                    <button type="button" id="clear-tasks-btn" class="btn-danger-outline">Clear All Saved Tasks</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <script src="script.js"></script>
 </body>

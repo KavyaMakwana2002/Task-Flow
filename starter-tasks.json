@@ -1,0 +1,74 @@
+[
+  {
+    "id": "starter-1",
+    "title": "Design new homepage",
+    "dueDate": "June 15",
+    "priority": "high",
+    "status": "todo",
+    "colorClass": "card-blue",
+    "avatar": "images/avatar-female.svg"
+  },
+  {
+    "id": "starter-2",
+    "title": "Prepare presentation",
+    "dueDate": "June 18",
+    "priority": "medium",
+    "status": "todo",
+    "colorClass": "card-green",
+    "avatar": "images/avatar-male-1.svg"
+  },
+  {
+    "id": "starter-3",
+    "title": "Update user onboarding",
+    "dueDate": "June 20",
+    "priority": "low",
+    "status": "todo",
+    "colorClass": "card-yellow",
+    "avatar": "images/avatar-male-2.svg"
+  },
+  {
+    "id": "starter-4",
+    "title": "Develop login feature",
+    "dueDate": "June 12",
+    "priority": "high",
+    "status": "in-progress",
+    "colorClass": "card-yellow",
+    "avatar": "images/avatar-male-2.svg"
+  },
+  {
+    "id": "starter-5",
+    "title": "Fix bug #482",
+    "dueDate": "June 14",
+    "priority": "high",
+    "status": "in-progress",
+    "colorClass": "card-pink",
+    "avatar": "images/avatar-female.svg"
+  },
+  {
+    "id": "starter-6",
+    "title": "Create dashboards",
+    "dueDate": "June 10",
+    "priority": "medium",
+    "status": "done",
+    "colorClass": "card-green",
+    "avatar": "images/avatar-male-1.svg"
+  },
+  {
+    "id": "starter-7",
+    "title": "Update user profile",
+    "dueDate": "June 8",
+    "priority": "low",
+    "status": "done",
+    "colorClass": "card-blue",
+    "avatar": "images/avatar-male-1.svg"
+  },
+  {
+    "id": "starter-8",
+    "title": "Organize files",
+    "dueDate": "June 7",
+    "priority": "low",
+    "status": "done",
+    "colorClass": "card-yellow",
+    "avatar": "images/avatar-female.svg"
+  }
+]

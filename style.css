@@ -161,8 +161,27 @@ body {
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
     flex-shrink: 0;
+}
+
+.header-secondary-btn {
+    height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--border-input);
+    border-radius: 8px;
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.header-secondary-btn:hover {
+    background-color: var(--bg-input);
+    border-color: #94a3b8;
 }
 
 .add-task-btn {
@@ -491,6 +510,132 @@ body {
 
 .btn-primary:hover {
     background-color: var(--accent-primary-hover);
+}
+
+/* Empty Column State */
+.empty-column-state {
+    margin: auto 0;
+    padding: 28px 16px;
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    border: 1px dashed #cbd5e1;
+    border-radius: var(--radius-md);
+    background-color: #f8fafc;
+}
+
+/* Starter / Import Modal */
+.import-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.import-section {
+    padding: 14px;
+    border-radius: 10px;
+    background-color: #f8fafc;
+    border: 1px solid var(--border-light);
+}
+
+.import-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-heading);
+    margin-bottom: 4px;
+}
+
+.import-section-desc {
+    font-size: 12.8px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-bottom: 12px;
+}
+
+.import-section-desc code {
+    font-size: 12px;
+    background-color: #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--text-primary);
+}
+
+.import-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.import-btn-group .btn-secondary,
+.import-btn-group .btn-primary {
+    flex: 1 1 160px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.file-upload-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.import-danger-zone {
+    background-color: transparent;
+    border: none;
+    padding: 4px 0 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-danger-outline {
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background-color: #fff5f5;
+    color: #b91c1c;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.btn-danger-outline:hover {
+    background-color: #fee2e2;
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    background-color: #1e293b;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+    z-index: 200;
+    animation: toast-in 0.18s ease-out;
+}
+
+.toast[hidden] {
+    display: none;
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Responsive */
