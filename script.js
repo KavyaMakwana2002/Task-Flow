@@ -1,12 +1,12 @@
-// TaskFlow Script — Week 3: Saving Tasks & Importing Starter Data
+// TaskFlow Script — Week 4: Drag-and-Drop, Polish & Deploy
 
 const STORAGE_KEY = 'taskflow_tasks_v1';
 const STATUS_ORDER = ['todo', 'in-progress', 'done'];
 
 const STATUS_CONFIG = {
-    todo: { label: 'To Do', listId: 'todo-list' },
-    'in-progress': { label: 'In Progress', listId: 'in-progress-list' },
-    done: { label: 'Done', listId: 'done-list' }
+    todo: { label: 'To Do', listId: 'todo-list', countId: 'todo-count' },
+    'in-progress': { label: 'In Progress', listId: 'in-progress-list', countId: 'in-progress-count' },
+    done: { label: 'Done', listId: 'done-list', countId: 'done-count' }
 };
 
 const PRIORITY_LABELS = {
@@ -100,12 +100,16 @@ const DEFAULT_STARTER_TASKS = [
 ];
 
 const searchInput = document.getElementById('search-input');
+const priorityFilter = document.getElementById('priority-filter');
 const kanbanBoard = document.getElementById('kanban-board');
 const addTaskBtn = document.getElementById('add-task-btn');
 const taskModal = document.getElementById('task-modal');
+const modalTitleEl = document.getElementById('modal-title');
+const taskSubmitBtn = document.getElementById('task-submit-btn');
 const closeModalBtn = document.getElementById('close-modal-btn');
 const cancelModalBtn = document.getElementById('cancel-modal-btn');
 const taskForm = document.getElementById('task-form');
+const taskIdInput = document.getElementById('task-id-input');
 
 const importDataBtn = document.getElementById('import-data-btn');
 const importModal = document.getElementById('import-modal');
@@ -116,6 +120,9 @@ const importFileInput = document.getElementById('import-file-input');
 const exportTasksBtn = document.getElementById('export-tasks-btn');
 const clearTasksBtn = document.getElementById('clear-tasks-btn');
 const toastEl = document.getElementById('toast');
+
+const dropIndicator = document.createElement('div');
+dropIndicator.className = 'drop-indicator';
 
 let tasks = [];
 let draggedTaskId = null;
@@ -268,6 +275,13 @@ function createTaskCardElement(task) {
         moveLeftBtn.title = `Move to ${STATUS_CONFIG[STATUS_ORDER[statusIdx - 1]].label}`;
     }
 
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'task-action-btn edit-task-btn';
+    editBtn.title = 'Edit task';
+    editBtn.setAttribute('aria-label', 'Edit task');
+    editBtn.innerHTML = '&#9998;';
+
     const moveRightBtn = document.createElement('button');
     moveRightBtn.type = 'button';
     moveRightBtn.className = 'task-action-btn move-right-btn';
@@ -284,7 +298,7 @@ function createTaskCardElement(task) {
     deleteBtn.setAttribute('aria-label', 'Delete task');
     deleteBtn.innerHTML = '&times;';
 
-    actions.append(moveLeftBtn, moveRightBtn, deleteBtn);
+    actions.append(moveLeftBtn, editBtn, moveRightBtn, deleteBtn);
     footer.append(badgeEl, actions);
     card.append(topRow, dateEl, footer);
 
@@ -293,25 +307,34 @@ function createTaskCardElement(task) {
 
 function renderBoard() {
     const query = (searchInput?.value || '').trim().toLowerCase();
+    const activePriority = priorityFilter?.value || 'all';
+    const isFiltering = Boolean(query) || activePriority !== 'all';
 
     STATUS_ORDER.forEach((status) => {
-        const listEl = document.getElementById(STATUS_CONFIG[status].listId);
+        const config = STATUS_CONFIG[status];
+        const listEl = document.getElementById(config.listId);
+        const countEl = document.getElementById(config.countId);
         if (!listEl) return;
 
         listEl.innerHTML = '';
 
         const columnTasks = tasks.filter((task) => {
             if (task.status !== status) return false;
+            if (activePriority !== 'all' && task.priority !== activePriority) return false;
             if (!query) return true;
             const priorityText = PRIORITY_LABELS[task.priority] || '';
             const searchable = `${task.title} ${task.dueDate} ${priorityText}`.toLowerCase();
             return searchable.includes(query);
         });
 
+        if (countEl) {
+            countEl.textContent = String(columnTasks.length);
+        }
+
         if (columnTasks.length === 0) {
             const emptyState = document.createElement('p');
             emptyState.className = 'empty-column-state';
-            emptyState.textContent = query ? 'No matching tasks' : 'No tasks yet';
+            emptyState.textContent = isFiltering ? 'No matching tasks' : 'No tasks yet';
             listEl.appendChild(emptyState);
             return;
         }
@@ -322,22 +345,34 @@ function renderBoard() {
     });
 }
 
-function moveTaskToStatus(taskId, targetStatus) {
+function moveTaskToStatus(taskId, targetStatus, beforeTaskId = null) {
     if (!STATUS_CONFIG[targetStatus]) return;
     const taskIndex = tasks.findIndex((item) => item.id === taskId);
     if (taskIndex === -1) return;
 
     const [task] = tasks.splice(taskIndex, 1);
-    if (task.status === targetStatus) {
-        tasks.push(task);
+    const previousStatus = task.status;
+    task.status = targetStatus;
+
+    if (beforeTaskId && beforeTaskId !== taskId) {
+        const targetIndex = tasks.findIndex((item) => item.id === beforeTaskId);
+        if (targetIndex !== -1) {
+            tasks.splice(targetIndex, 0, task);
+        } else {
+            tasks.push(task);
+        }
     } else {
-        task.status = targetStatus;
         tasks.push(task);
-        showToast(`Moved to ${STATUS_CONFIG[targetStatus].label}`);
     }
 
     saveTasksToStorage();
     renderBoard();
+
+    if (previousStatus !== targetStatus) {
+        showToast(`Moved to ${STATUS_CONFIG[targetStatus].label}`);
+    } else {
+        showToast('Task order updated');
+    }
 }
 
 function moveTaskByOffset(taskId, offset) {
@@ -367,9 +402,35 @@ function openModal(modal, focusTarget) {
     focusTarget?.focus();
 }
 
+function openCreateTaskModal() {
+    if (taskIdInput) taskIdInput.value = '';
+    if (modalTitleEl) modalTitleEl.textContent = 'Add New Task';
+    if (taskSubmitBtn) taskSubmitBtn.textContent = 'Create Task';
+    taskForm?.reset();
+    openModal(taskModal, document.getElementById('task-title-input'));
+}
+
+function openEditTaskModal(taskId) {
+    const task = tasks.find((item) => item.id === taskId);
+    if (!task) return;
+
+    if (taskIdInput) taskIdInput.value = task.id;
+    if (modalTitleEl) modalTitleEl.textContent = 'Edit Task';
+    if (taskSubmitBtn) taskSubmitBtn.textContent = 'Save Changes';
+
+    document.getElementById('task-title-input').value = task.title;
+    document.getElementById('task-date-input').value = task.dueDate;
+    document.getElementById('task-priority-input').value = task.priority;
+    document.getElementById('task-column-input').value = task.status;
+    document.getElementById('task-color-input').value = task.colorClass;
+
+    openModal(taskModal, document.getElementById('task-title-input'));
+}
+
 function closeAddTaskModal() {
     if (!taskModal) return;
     taskModal.hidden = true;
+    if (taskIdInput) taskIdInput.value = '';
     taskForm?.reset();
 }
 
@@ -381,13 +442,34 @@ function closeImportModal() {
     }
 }
 
-/* Search */
-searchInput?.addEventListener('input', renderBoard);
+function getDragAfterElement(listEl, clientY) {
+    const draggableCards = [...listEl.querySelectorAll('.task-card:not(.dragging)')];
+    return draggableCards.reduce(
+        (closest, child) => {
+            const box = child.getBoundingClientRect();
+            const offset = clientY - box.top - box.height / 2;
+            if (offset < 0 && offset > closest.offset) {
+                return { offset, element: child };
+            }
+            return closest;
+        },
+        { offset: Number.NEGATIVE_INFINITY, element: null }
+    ).element;
+}
 
-/* Add Task Modal Events */
-addTaskBtn?.addEventListener('click', () => {
-    openModal(taskModal, document.getElementById('task-title-input'));
-});
+function clearDragIndicators() {
+    dropIndicator.remove();
+    document.querySelectorAll('.task-list.drag-over').forEach((list) => {
+        list.classList.remove('drag-over');
+    });
+}
+
+/* Search & Priority Filter */
+searchInput?.addEventListener('input', renderBoard);
+priorityFilter?.addEventListener('change', renderBoard);
+
+/* Add / Edit Task Modal Events */
+addTaskBtn?.addEventListener('click', openCreateTaskModal);
 closeModalBtn?.addEventListener('click', closeAddTaskModal);
 cancelModalBtn?.addEventListener('click', closeAddTaskModal);
 
@@ -411,10 +493,11 @@ document.addEventListener('keydown', (event) => {
     if (importModal && !importModal.hidden) closeImportModal();
 });
 
-/* Create New Task */
+/* Create or Update Task */
 taskForm?.addEventListener('submit', (event) => {
     event.preventDefault();
 
+    const editingId = taskIdInput?.value.trim() || '';
     const title = document.getElementById('task-title-input').value.trim();
     const dueDate = document.getElementById('task-date-input').value.trim();
     const priority = normalizePriority(document.getElementById('task-priority-input').value);
@@ -423,13 +506,32 @@ taskForm?.addEventListener('submit', (event) => {
 
     if (!title || !dueDate) return;
 
+    const safeColor = CARD_COLORS.includes(colorClass) ? colorClass : 'card-blue';
+
+    if (editingId) {
+        const existingTask = tasks.find((item) => item.id === editingId);
+        if (existingTask) {
+            existingTask.title = title;
+            existingTask.dueDate = dueDate;
+            existingTask.priority = priority;
+            existingTask.status = status;
+            existingTask.colorClass = safeColor;
+
+            saveTasksToStorage();
+            renderBoard();
+            closeAddTaskModal();
+            showToast('Task updated');
+            return;
+        }
+    }
+
     const newTask = {
         id: generateTaskId(),
         title,
         dueDate,
         priority,
         status,
-        colorClass: CARD_COLORS.includes(colorClass) ? colorClass : 'card-blue',
+        colorClass: safeColor,
         avatar: AVATARS[Math.floor(Math.random() * AVATARS.length)]
     };
 
@@ -538,7 +640,7 @@ clearTasksBtn?.addEventListener('click', () => {
     showToast('All tasks cleared');
 });
 
-/* Move & Delete via Event Delegation */
+/* Move, Edit & Delete via Event Delegation */
 kanbanBoard?.addEventListener('click', (event) => {
     const actionBtn = event.target.closest('.task-action-btn');
     if (!actionBtn) return;
@@ -549,6 +651,8 @@ kanbanBoard?.addEventListener('click', (event) => {
 
     if (actionBtn.classList.contains('move-left-btn')) {
         moveTaskByOffset(taskId, -1);
+    } else if (actionBtn.classList.contains('edit-task-btn')) {
+        openEditTaskModal(taskId);
     } else if (actionBtn.classList.contains('move-right-btn')) {
         moveTaskByOffset(taskId, 1);
     } else if (actionBtn.classList.contains('delete-task-btn')) {
@@ -556,7 +660,7 @@ kanbanBoard?.addEventListener('click', (event) => {
     }
 });
 
-/* Drag & Drop */
+/* Positional Drag & Drop */
 kanbanBoard?.addEventListener('dragstart', (event) => {
     const card = event.target.closest('.task-card');
     const taskId = card?.dataset.id;
@@ -575,9 +679,7 @@ kanbanBoard?.addEventListener('dragend', () => {
     document.querySelectorAll('.task-card.dragging').forEach((card) => {
         card.classList.remove('dragging');
     });
-    document.querySelectorAll('.task-list.drag-over').forEach((list) => {
-        list.classList.remove('drag-over');
-    });
+    clearDragIndicators();
 });
 
 document.querySelectorAll('.task-list').forEach((list) => {
@@ -585,23 +687,36 @@ document.querySelectorAll('.task-list').forEach((list) => {
         if (!draggedTaskId) return;
         event.preventDefault();
         list.classList.add('drag-over');
+
+        const afterElement = getDragAfterElement(list, event.clientY);
+        if (afterElement) {
+            list.insertBefore(dropIndicator, afterElement);
+        } else {
+            list.appendChild(dropIndicator);
+        }
     });
 
     list.addEventListener('dragleave', (event) => {
         if (!list.contains(event.relatedTarget)) {
             list.classList.remove('drag-over');
+            if (dropIndicator.parentElement === list) {
+                dropIndicator.remove();
+            }
         }
     });
 
     list.addEventListener('drop', (event) => {
         event.preventDefault();
-        list.classList.remove('drag-over');
         const targetStatus = list.dataset.column;
         const droppedId = draggedTaskId || event.dataTransfer?.getData('text/plain');
-        if (!droppedId || !targetStatus) return;
+        const afterElement = getDragAfterElement(list, event.clientY);
+        const beforeTaskId = afterElement?.dataset.id || null;
 
+        clearDragIndicators();
         draggedTaskId = null;
-        moveTaskToStatus(droppedId, targetStatus);
+
+        if (!droppedId || !targetStatus) return;
+        moveTaskToStatus(droppedId, targetStatus, beforeTaskId);
     });
 });
 

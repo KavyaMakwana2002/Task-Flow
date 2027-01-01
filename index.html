@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow</title>
+    <meta name="description" content="TaskFlow — Collaborative Sprint & Kanban Workspace with drag-and-drop, localStorage persistence, and starter data import.">
+    <title>TaskFlow — Sprint &amp; Kanban Board</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235c87e6'/%3E%3Cpolyline points='9 16.5 13.8 21.5 23 11' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,12 +22,20 @@
                     <h1 class="brand-title">TaskFlow</h1>
                 </a>
 
-                <div class="search-box">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
-                    </svg>
-                    <input type="search" id="search-input" class="search-input" placeholder="Search" aria-label="Search tasks">
+                <div class="search-controls">
+                    <div class="search-box">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+                        </svg>
+                        <input type="search" id="search-input" class="search-input" placeholder="Search tasks..." aria-label="Search tasks">
+                    </div>
+                    <select id="priority-filter" class="priority-filter" aria-label="Filter by priority">
+                        <option value="all">All Priorities</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
                 </div>
 
                 <div class="header-actions">
@@ -40,25 +50,34 @@
         <main class="kanban-board" id="kanban-board" aria-label="TaskFlow Kanban Board">
             <!-- To Do Column -->
             <section class="kanban-column" id="todo-column" data-status="todo" aria-labelledby="todo-heading">
-                <h2 class="column-title" id="todo-heading">To Do</h2>
+                <div class="column-heading-row">
+                    <h2 class="column-title" id="todo-heading">To Do</h2>
+                    <span class="column-count" id="todo-count">0</span>
+                </div>
                 <div class="task-list" id="todo-list" data-column="todo"></div>
             </section>
 
             <!-- In Progress Column -->
             <section class="kanban-column" id="in-progress-column" data-status="in-progress" aria-labelledby="in-progress-heading">
-                <h2 class="column-title" id="in-progress-heading">In Progress</h2>
+                <div class="column-heading-row">
+                    <h2 class="column-title" id="in-progress-heading">In Progress</h2>
+                    <span class="column-count" id="in-progress-count">0</span>
+                </div>
                 <div class="task-list" id="in-progress-list" data-column="in-progress"></div>
             </section>
 
             <!-- Done Column -->
             <section class="kanban-column" id="done-column" data-status="done" aria-labelledby="done-heading">
-                <h2 class="column-title" id="done-heading">Done</h2>
+                <div class="column-heading-row">
+                    <h2 class="column-title" id="done-heading">Done</h2>
+                    <span class="column-count" id="done-count">0</span>
+                </div>
                 <div class="task-list" id="done-list" data-column="done"></div>
             </section>
         </main>
     </div>
 
-    <!-- Add Task Modal -->
+    <!-- Add / Edit Task Modal -->
     <div class="modal-backdrop" id="task-modal" hidden>
         <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <div class="modal-header">
@@ -66,14 +85,15 @@
                 <button type="button" id="close-modal-btn" class="modal-close-btn" aria-label="Close modal">&times;</button>
             </div>
             <form id="task-form" class="modal-form">
+                <input type="hidden" id="task-id-input" value="">
                 <label class="form-field">
                     <span>Task Title</span>
-                    <input type="text" id="task-title-input" required placeholder="e.g. Review pull requests">
+                    <input type="text" id="task-title-input" required maxlength="100" placeholder="e.g. Review pull requests">
                 </label>
                 <div class="form-row">
                     <label class="form-field">
                         <span>Due Date</span>
-                        <input type="text" id="task-date-input" required placeholder="e.g. June 22">
+                        <input type="text" id="task-date-input" required maxlength="30" placeholder="e.g. June 22">
                     </label>
                     <label class="form-field">
                         <span>Priority</span>
@@ -105,7 +125,7 @@
                 </div>
                 <div class="modal-actions">
                     <button type="button" id="cancel-modal-btn" class="btn-secondary">Cancel</button>
-                    <button type="submit" class="btn-primary">Create Task</button>
+                    <button type="submit" id="task-submit-btn" class="btn-primary">Create Task</button>
                 </div>
             </form>
         </div>
